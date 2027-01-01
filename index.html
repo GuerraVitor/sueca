@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14532d">
+<title>Sueca online</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 16px system-ui, sans-serif; background: #14532d; color: #fff; min-height: 100dvh; }
+  .screen { max-width: 480px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-height: 100dvh; }
+  [hidden] { display: none !important; }
+  h1 { text-align: center; margin-top: 8vh; }
+  input, button.btn { font: inherit; padding: 12px; border-radius: 10px; border: 0; width: 100%; }
+  button.btn { background: #facc15; color: #1c1917; font-weight: 700; }
+  button.alt { background: #e7e5e4 !important; }
+  .row { display: flex; gap: 8px; }
+  .center { text-align: center; }
+  #code { font-size: 40px; letter-spacing: 8px; font-weight: 800; }
+  #info { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+  #table { flex: 1; display: grid; grid-template: "a top b" 1fr "left mid right" 1fr "c bottom d" 1fr / 1fr 1fr 1fr; place-items: center; min-height: 340px; }
+  .who { font-size: 13px; text-align: center; padding: 4px 8px; border-radius: 8px; background: #0006; }
+  .who.turn { background: #facc15; color: #1c1917; font-weight: 700; }
+  .slot { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .card { width: 52px; height: 76px; border-radius: 7px; background: #fff; color: #1c1917; border: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font: 700 20px system-ui; box-shadow: 0 2px 4px #0008; }
+  .card.red { color: #dc2626; }
+  .card span:last-child { font-size: 26px; line-height: 1; }
+  #hand { display: grid; grid-template-columns: repeat(5, 52px); gap: 8px; justify-content: center; padding-bottom: env(safe-area-inset-bottom); min-height: 160px; align-content: start; }
+  #hand button:disabled { opacity: .45; }
+  #status { text-align: center; min-height: 24px; }
+</style>
+</head>
+<body>
+
+<section class="screen" id="home">
+  <h1>♠ ♥ Sueca ♦ ♣</h1>
+  <input id="name" maxlength="12" placeholder="Seu nome">
+  <button class="btn" id="solo">Jogar contra bots</button>
+  <button class="btn" id="create">Criar sala</button>
+  <div class="row">
+    <input id="joinCode" maxlength="5" placeholder="Código" autocapitalize="characters">
+    <button class="btn alt" id="join">Entrar</button>
+  </div>
+  <p class="center" id="homeMsg"></p>
+</section>
+
+<section class="screen" id="lobby" hidden>
+  <h1>Sala</h1>
+  <p class="center" id="code"></p>
+  <div id="players" class="center"></div>
+  <button class="btn" id="share">Copiar link do convite</button>
+  <button class="btn" id="start">Começar (vagas viram bots)</button>
+  <p class="center" id="lobbyMsg"></p>
+</section>
+
+<section class="screen" id="game" hidden>
+  <div id="info"><span id="score"></span><span id="trump"></span><span id="pts"></span></div>
+  <div id="table"></div>
+  <p id="status"></p>
+  <div id="hand"></div>
+  <button class="btn" id="next" hidden>Próxima mão</button>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="sueca.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
